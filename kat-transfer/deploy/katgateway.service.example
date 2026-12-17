@@ -8,9 +8,9 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-User=TEAM_USER
-WorkingDirectory=/home/TEAM_USER/csit321-gateway/kat-transfer
-ExecStart=/home/TEAM_USER/csit321-gateway/kat-transfer/.venv/bin/python -m katgateway --settings /home/TEAM_USER/csit321-gateway/kat-transfer/.env.live.json --port 8001 --root-path /csit321
+User=katgateway
+WorkingDirectory=/opt/csit321-gateway/kat-transfer
+ExecStart=/opt/csit321-gateway/kat-transfer/.venv/bin/python -m katgateway --settings /etc/katgateway/settings.json --port 8001 --root-path /csit321
 Restart=on-failure
 RestartSec=5
 NoNewPrivileges=true
