@@ -49,7 +49,7 @@ the base URL of the other endpoints.
 | POST | `/v1/auth/logout` | Bearer token | 204; that token is revoked immediately |
 
 ```bash
-curl -X POST https://<host>/csit321/v1/auth/login -H "Content-Type: application/json" \
+curl -X POST https://boredowl.online/data/v1/auth/login -H "Content-Type: application/json" \
      -d '{"username": "alice", "password": "<password>", "role": "write"}'
 ```
 

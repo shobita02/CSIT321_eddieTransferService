@@ -77,7 +77,7 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--pg-sslmode", default="prefer")
     parser.add_argument("--issuer-user", help="with --configure: separate login used to issue sign-in tokens")
     parser.add_argument("--port", type=int, default=8000)
-    parser.add_argument("--root-path", default="", help="use /csit321 when the NGINX route is configured")
+    parser.add_argument("--root-path", default="", help="use /data behind the boredowl.online NGINX route")
 
     commands = parser.add_subparsers(dest="command")
     tokens = commands.add_parser("token", help="manage API bearer tokens")

@@ -168,10 +168,10 @@ The GitHub Actions workflow runs the suite with PostgreSQL required.
 
 ## Deploy on the development server
 
-Follow [the deployment guide](docs/deployment.md). The supplied live URL
-`https://192.168.40.100/csit321` is an integration template, not a claim that this
-route or a matching certificate is already configured. The administrator must
-confirm the HTTPS hostname, certificate and NGINX route. The live compose file
+Follow [the deployment guide](docs/deployment.md). The live API is served at
+`https://boredowl.online/data` (it moved from `/csit321` in December 2026). The
+server administrator owns the single NGINX configuration and installs the
+gateway service; `deploy/` holds the location blocks and service template to send. The live compose file
 runs the API against the existing archive and does not create or reset a database.
 
 The setup email provides each teammate a server account with Python 3.12 and no sudo access.

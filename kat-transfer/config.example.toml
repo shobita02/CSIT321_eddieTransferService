@@ -1,5 +1,5 @@
 # Transfer client: SQLite -> authenticated gateway. No PostgreSQL credentials.
-# Live HTTPS URL/certificate must be confirmed with the server administrator.
+# Live route: https://boredowl.online/data (moved from /csit321, Dec 2026).
 [local]
 path = "~/katdata.db"
 batch_size = 500
@@ -7,7 +7,7 @@ busy_timeout_s = 10.0
 
 [remote]
 kind = "gateway"
-url = "https://192.168.40.100/csit321"
+url = "https://boredowl.online/data"
 token = "${KAT_API_WRITE_TOKEN}"
 timeout_s = 30
 # For a private TLS authority, set ca_file = "path/to/boredowl-ca.pem".
