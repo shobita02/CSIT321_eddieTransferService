@@ -168,8 +168,9 @@ The GitHub Actions workflow runs the suite with PostgreSQL required.
 
 ## Deploy on the development server
 
-Follow [the deployment guide](docs/deployment.md). The live API is served at
-`https://boredowl.online/data` (it moved from `/csit321` in December 2026). The
+Follow [the deployment guide](docs/deployment.md). The live API is at
+`https://boredowl.online/csit321` and is moving to `https://boredowl.online/data`
+(December 2026). Client configs keep `/csit321` until `/data` is live. The
 server administrator owns the single NGINX configuration and installs the
 gateway service; `deploy/` holds the location blocks and service template to send. The live compose file
 runs the API against the existing archive and does not create or reset a database.

@@ -240,8 +240,9 @@ IP address. If BoredOwl uses a private CA, distribute its trust certificate and
 set the client's `[remote] ca_file`. Do not bypass TLS verification. The local
 demo's plain HTTP entry point is bound to loopback and is intended for local use.
 
-The public HTTPS endpoint is `https://boredowl.online/data` (moved from
-`/csit321` in December 2026). The administrator keeps all NGINX configuration,
+The public HTTPS endpoint is `https://boredowl.online/csit321`, moving to
+`https://boredowl.online/data` (December 2026). Switch `config.live.toml` to
+`/data` only once `https://boredowl.online/data/health` returns 200. The administrator keeps all NGINX configuration,
 including rate limiting, in one file: send the blocks in `deploy/nginx.live.conf`
 for merging rather than editing NGINX directly. Ports 80 and 443 are open, so
 clients need no VPN; SSH and VNC still do.
