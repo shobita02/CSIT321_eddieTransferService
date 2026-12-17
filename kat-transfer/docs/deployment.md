@@ -179,10 +179,9 @@ configuration.
 ## Persistent native service
 
 Give the administrator `deploy/katgateway.service.example` and
-`deploy/nginx.live.conf`. Replace every `TEAM_USER` in the service template
-with the selected service account's username and adjust its absolute paths.
-The service runs under that account, loads the
-private `.env.live.json`, and invokes the venv's Python launcher with
+`deploy/nginx.live.conf`. The service runs as a dedicated `katgateway` system
+user from `/opt/csit321-gateway/kat-transfer`, loads private settings from
+`/etc/katgateway/settings.json`, and invokes the venv's Python launcher with
 `--port 8001 --root-path /data`. This matches the NGINX location that strips `/data/`
 from forwarded request paths. Port 8000 was already occupied during setup; the verified native API uses 8001.
 Stop the foreground test process before starting
