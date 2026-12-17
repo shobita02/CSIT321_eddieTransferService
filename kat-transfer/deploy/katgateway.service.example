@@ -1,6 +1,11 @@
-# Administrator template. Replace every TEAM_USER with the selected server username.
-# Use the actual absolute checkout path if the home directory differs.
-# Create .env.live.json with the launcher as that user; keep it private to that account.
+# Administrator template for the /data API on boredowl.online.
+# Runs as a dedicated 'katgateway' system user from /opt/csit321-gateway, with
+# private settings in /etc/katgateway/settings.json (readable only by that user).
+# NGINX forwards https://boredowl.online/data/ to 127.0.0.1:8001 (see nginx.live.conf).
+# Optional, so the team can deploy updates without full sudo (replace TEAM_USER):
+#   - give TEAM_USER write access to /opt/csit321-gateway (e.g. a shared group);
+#   - in /etc/sudoers.d/katgateway (edit with visudo):
+#     TEAM_USER ALL=(root) NOPASSWD: /usr/bin/systemctl restart katgateway, /usr/bin/systemctl status katgateway
 [Unit]
 Description=CSIT321 KAT gateway and API
 After=network-online.target
@@ -10,7 +15,7 @@ Wants=network-online.target
 Type=simple
 User=katgateway
 WorkingDirectory=/opt/csit321-gateway/kat-transfer
-ExecStart=/opt/csit321-gateway/kat-transfer/.venv/bin/python -m katgateway --settings /etc/katgateway/settings.json --port 8001 --root-path /csit321
+ExecStart=/opt/csit321-gateway/kat-transfer/.venv/bin/python -m katgateway --settings /etc/katgateway/settings.json --port 8001 --root-path /data
 Restart=on-failure
 RestartSec=5
 NoNewPrivileges=true

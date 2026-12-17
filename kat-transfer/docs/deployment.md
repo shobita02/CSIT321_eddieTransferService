@@ -51,7 +51,7 @@ password and stores it in the private settings file), or set
 uses it only to issue and revoke sign-in tokens; uploads and reads keep using
 the restricted API role. Then set each user's password once:
 `python -m katgateway --admin-user <issuer_login> user set-password <name>`.
-Add the `limit_req_zone` line and the `/csit321/v1/auth/login` location from
+Add the `limit_req_zone` line and the `/data/v1/auth/login` location from
 `deploy/nginx.live.conf` so NGINX also limits attempts per client address.
 
 ## Native Python setup for a team account
@@ -179,11 +179,10 @@ configuration.
 ## Persistent native service
 
 Give the administrator `deploy/katgateway.service.example` and
-`deploy/nginx.live.conf`. Replace every `TEAM_USER` in the service template
-with the selected service account's username and adjust its absolute paths.
-The service runs under that account, loads the
-private `.env.live.json`, and invokes the venv's Python launcher with
-`--port 8001 --root-path /csit321`. This matches the NGINX location that strips `/csit321/`
+`deploy/nginx.live.conf`. The service runs as a dedicated `katgateway` system
+user from `/opt/csit321-gateway/kat-transfer`, loads private settings from
+`/etc/katgateway/settings.json`, and invokes the venv's Python launcher with
+`--port 8001 --root-path /data`. This matches the NGINX location that strips `/data/`
 from forwarded request paths. Port 8000 was already occupied during setup; the verified native API uses 8001.
 Stop the foreground test process before starting
 the installed service on the same port.
@@ -229,8 +228,8 @@ option handles restarts.
 ## Existing NGINX entry point
 
 Add the location in `deploy/nginx.live.conf` inside the server's existing HTTPS
-server block. It forwards `/csit321/` to the API while preserving other routes.
-The trailing slash on `proxy_pass` strips `/csit321/`. The API uses the matching
+server block. It forwards `/data/` to the API while preserving other routes.
+The trailing slash on `proxy_pass` strips `/data/`. The API uses the matching
 `root-path` setting so its documentation resolves through the same prefix.
 Validate the NGINX configuration before reloading it through the administrator's
 normal process. Keep PostgreSQL firewalled from transfer laptops; only the API
@@ -241,9 +240,12 @@ IP address. If BoredOwl uses a private CA, distribute its trust certificate and
 set the client's `[remote] ca_file`. Do not bypass TLS verification. The local
 demo's plain HTTP entry point is bound to loopback and is intended for local use.
 
-The setup email confirms VPN access, but does not confirm an HTTPS API endpoint.
-Keep `config.live.toml` as a template until the administrator supplies the route
-and certificate details. Do not assume `/csit321/` already exists on the server.
+The public HTTPS endpoint is `https://boredowl.online/csit321`, moving to
+`https://boredowl.online/data` (December 2026). Switch `config.live.toml` to
+`/data` only once `https://boredowl.online/data/health` returns 200. The administrator keeps all NGINX configuration,
+including rate limiting, in one file: send the blocks in `deploy/nginx.live.conf`
+for merging rather than editing NGINX directly. Ports 80 and 443 are open, so
+clients need no VPN; SSH and VNC still do.
 
 ## Laptop configuration and verification
 
